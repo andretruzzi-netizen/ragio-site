@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ragio Soluções | Custos para hospitais e laboratórios</title>
+<meta name="description" content="Apuração de custos para hospitais e laboratórios: custo por diária, procedimento e exame, margem e indicadores para decidir com segurança.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' class='x' viewBox='0 0 48 48' aria-hidden='true'%3E%3Crect width='48' height='48' rx='11' fill='%231F4A36'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round'%3E%3Cpath d='M24 40V16'/%3E%3Cpath d='M24 32C20 32 14 31 11 24'/%3E%3Cpath d='M24 32C28 32 34 31 37 24'/%3E%3Cpath d='M24 25C21 25 17 24 15 19'/%3E%3Cpath d='M24 25C27 25 31 24 33 19'/%3E%3C/g%3E%3Cg fill='%23E3AE72'%3E%3Ccircle cx='11' cy='24' r='2.8'/%3E%3Ccircle cx='37' cy='24' r='2.8'/%3E%3Ccircle cx='15' cy='19' r='2.6'/%3E%3Ccircle cx='33' cy='19' r='2.6'/%3E%3Ccircle cx='24' cy='13' r='3'/%3E%3C/g%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ar:#1F4A36;--mata:#2E7A52;--pin:#8B5A2B;--pc:#E3AE72;--geada:#F3F5F0;--g:#1A1F1C;--noite:#12241B;--linha:#D8E0D8;--mudo:#4A5650}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font:400 17px/1.6 Inter,system-ui,sans-serif;background:var(--geada);color:var(--g)}
+h1,h2,h3,.word{font-family:Sora,system-ui,sans-serif;line-height:1.12;letter-spacing:-.025em}
+h1{font-size:clamp(34px,5.2vw,60px);font-weight:700}h2{font-size:clamp(28px,3.6vw,40px);font-weight:600;max-width:20ch}
+a{color:inherit}a:focus-visible{outline:3px solid var(--pc);outline-offset:3px}
+.w{max-width:1120px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--linha)}
+header .w{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}.mark{width:36px;height:36px}
+.word{font-size:27px;font-weight:600}.word i{font-style:normal;position:relative}
+.word i:after{content:"";position:absolute;width:.2em;height:.2em;border-radius:50%;background:#B8763A;left:50%;margin-left:-.1em;top:.14em}
+nav{display:flex;gap:28px;align-items:center;font-size:15px}nav a{text-decoration:none}nav a:not(.btn):hover{color:var(--mata)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:8px;background:var(--ar);color:#fff;font-weight:600;text-decoration:none}
+.btn.claro{background:var(--pc);color:var(--g)}
+.hero{background:var(--noite);color:#fff;position:relative;overflow:hidden}
+.hero .w{padding-top:88px;padding-bottom:210px;position:relative;z-index:1;max-width:1120px}
+.hero h1{max-width:17ch}.hero p{color:#C9D6CE;font-size:19px;max-width:54ch;margin:24px 0 32px}
+.acoes{display:flex;flex-wrap:wrap;gap:20px;align-items:center}.acoes .sec{text-underline-offset:5px}
+.mata{position:absolute;left:0;bottom:-2px;width:100%;height:190px;color:var(--ar)}
+.bloco{padding-top:96px;padding-bottom:96px}
+.lead{color:var(--mudo);max-width:60ch;margin-top:16px}
+table{width:100%;border-collapse:collapse;margin-top:44px;text-align:left}
+th{font:600 18px Sora,sans-serif;padding:0 28px 14px;text-align:left;width:50%;border-bottom:2px solid var(--g)}
+th+th{border-color:var(--mata);color:var(--ar)}
+td{padding:20px 28px;border-bottom:1px solid var(--linha);vertical-align:top;color:var(--mudo)}
+td+td{background:#fff;color:var(--g);font-weight:500}
+.area{border-top:1px solid var(--linha)}.area.lab{background:#fff}
+.duas{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:start}
+.tag{display:block;font:600 15px Sora,sans-serif;color:var(--pin);margin-bottom:12px}
+.gains{margin-top:36px}.gains div{padding:18px 0;border-top:1px solid var(--linha)}
+dt{font-weight:600}dd{color:var(--mudo);font-size:16px}
+.ledger{background:#fff;border:1px solid var(--linha);border-top:6px solid var(--ar);padding:28px;box-shadow:0 18px 40px -28px rgba(18,36,27,.45)}
+.lab .ledger{background:var(--geada);border-top-color:var(--pin)}
+figcaption strong{display:block;font:600 21px Sora,sans-serif}figcaption span{font-size:14px;color:var(--mudo)}
+.ledger ul{list-style:none;margin-top:18px}
+.ledger li{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:14px 0;border-bottom:1px solid var(--linha);font-size:15px}
+.ledger b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.ledger em{grid-column:1/-1;height:5px;background:var(--mata)}.lab .ledger em{background:var(--pin)}
+.tot,.price{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding-top:16px}
+.tot{font:600 20px Sora,sans-serif;border-top:3px double var(--g);margin-top:-1px}
+.price{font-size:15px;margin-top:14px;border-top:1px solid var(--linha)}
+.note{font-size:12.5px;color:var(--mudo);margin-top:20px}
+ol{list-style:none;counter-reset:p;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:48px}
+ol li{counter-increment:p;border-top:2px solid var(--ar);padding-top:18px}
+ol li:before{content:counter(p);font:600 34px Sora,sans-serif;color:var(--pin)}
+ol h3{font-size:20px;margin:6px 0 8px}ol p{color:var(--mudo);font-size:16px}
+.fim{background:var(--ar);color:#fff}.fim .w{padding-top:80px;padding-bottom:80px}
+.fim p{color:#D5E2D9;max-width:56ch;margin:16px 0 28px}.fim .mail{display:block;margin:20px 0 0;font-size:15px}
+footer{background:var(--noite);color:#B9C8BF;font-size:14px}footer .w{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;padding-top:28px;padding-bottom:28px}
+@media(max-width:820px){
+ nav a:not(.btn){display:none}.duas,ol{grid-template-columns:1fr;gap:40px}
+ .hero .w{padding-top:56px;padding-bottom:170px}.bloco{padding-top:64px;padding-bottom:64px}.mata{height:150px}
+ thead{display:none}table,tbody,tr,td{display:block}tr{margin-bottom:18px;border:1px solid var(--linha)}
+ td{padding:16px 18px;border:0}td:before{content:attr(data-l);display:block;font:600 13px Sora,sans-serif;margin-bottom:4px;color:var(--pin)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="w"><a class="brand" href="#topo" aria-label="Ragio Soluções"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#1F4A36"/><g fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"><path d="M24 40V16"/><path d="M24 32C20 32 14 31 11 24"/><path d="M24 32C28 32 34 31 37 24"/><path d="M24 25C21 25 17 24 15 19"/><path d="M24 25C27 25 31 24 33 19"/></g><g fill="#E3AE72"><circle cx="11" cy="24" r="2.8"/><circle cx="37" cy="24" r="2.8"/><circle cx="15" cy="19" r="2.6"/><circle cx="33" cy="19" r="2.6"/><circle cx="24" cy="13" r="3"/></g></svg><span class="word">rag<i>ı</i>o</span></a>
+<nav><a href="#hospitais">Hospitais</a><a href="#laboratorios">Laboratórios</a><a href="#como">Como funciona</a><a class="btn zap" href="#contato">Fale conosco</a></nav></div></header>
+
+<main id="topo">
+<section class="hero"><div class="w">
+<h1>Você sabe quanto custa cada atendimento que faz?</h1>
+<p>A Ragio apura o custo de hospitais e laboratórios, da diária ao exame, e mostra onde há resultado e onde há perda. Para decidir com número, não com impressão.</p>
+<div class="acoes"><a class="btn claro zap" href="#contato">Quero conhecer</a><a class="sec" href="#hospitais">Para hospitais</a><a class="sec" href="#laboratorios">Para laboratórios</a></div>
+</div>
+<svg class="mata" viewBox="0 0 1200 190" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><g id="a" fill="currentColor"><rect x="18.5" y="14" width="3" height="58"/><path d="M0 25Q4 40 20 38Q36 40 40 25Q31 32 20 30Q9 32 0 25ZM6 14Q10 26 20 25Q30 26 34 14Q27 20 20 18Q13 20 6 14ZM12 5Q14 14 20 13Q26 14 28 5Q24 9 20 8Q16 9 12 5Z"/></g></defs><g color="#1F4A36"><use href="#a" transform="translate(10 111) scale(1.1)"/><use href="#a" transform="translate(75 68) scale(1.7)"/><use href="#a" transform="translate(170 125) scale(0.9)"/><use href="#a" transform="translate(430 132) scale(0.8)"/><use href="#a" transform="translate(520 107) scale(1.15)"/><use href="#a" transform="translate(690 125) scale(0.9)"/><use href="#a" transform="translate(840 118) scale(1.0)"/><use href="#a" transform="translate(905 82) scale(1.5)"/><use href="#a" transform="translate(1010 24) scale(2.3)"/><use href="#a" transform="translate(1130 100) scale(1.25)"/></g></svg>
+</section>
+
+<section class="w bloco">
+<h2>O que muda quando o custo é conhecido</h2>
+<table><thead><tr><th>Sem custo apurado</th><th>Com a Ragio</th></tr></thead><tbody><tr><td data-l="Sem custo apurado">O preço é negociado pela tabela do mercado ou por intuição.</td><td data-l="Com a Ragio">Você negocia sabendo o seu custo e até onde pode ir.</td></tr><tr><td data-l="Sem custo apurado">Um setor gasta mais e só se percebe quando o caixa aperta.</td><td data-l="Com a Ragio">O desvio aparece no fechamento do mês, com setor e conta.</td></tr><tr><td data-l="Sem custo apurado">Não se sabe qual serviço dá resultado e qual consome.</td><td data-l="Com a Ragio">Margem por procedimento, convênio ou exame, lado a lado.</td></tr><tr><td data-l="Sem custo apurado">Cada reunião começa discutindo de onde veio o número.</td><td data-l="Com a Ragio">Critérios de rateio registrados: o número pode ser conferido.</td></tr><tr><td data-l="Sem custo apurado">Cortes lineares atingem também o que funciona.</td><td data-l="Com a Ragio">A decisão vai direto onde o custo está.</td></tr></tbody></table>
+</section>
+
+<section id="hospitais" class="area"><div class="w bloco duas">
+<div><span class="tag">Para hospitais</span><h2>Do centro de custo à diária e ao procedimento</h2>
+<dl class="gains"><div><dt>Custo por centro de custo</dt><dd>Rateio dos setores de apoio para os que atendem o paciente, com cada critério registrado.</dd></div><div><dt>Custo por diária e por procedimento</dt><dd>Base concreta para negociar tabelas, pacotes e contratos com operadoras.</dd></div><div><dt>Resultado do período</dt><dd>Demonstração de resultado hospitalar, para ver o que sustenta e o que consome o caixa.</dd></div><div><dt>Comparação entre hospitais</dt><dd>Seus indicadores diante da mediana dos participantes, sem identificar nenhuma instituição.</dd></div></dl>
+</div><figure class="ledger"><figcaption><strong>Diária de UTI adulto</strong><span>composição do custo</span></figcaption><ul><li><span>Pessoal</span><b>R$ 1.480</b><em style="width:100%"></em></li><li><span>Materiais e medicamentos</span><b>R$ 620</b><em style="width:42%"></em></li><li><span>Rateio dos setores de apoio</span><b>R$ 540</b><em style="width:36%"></em></li><li><span>Serviços e estrutura</span><b>R$ 310</b><em style="width:21%"></em></li></ul><div class="tot"><span>Custo da diária</span><b>R$ 2.950</b></div><p class="note">Exemplo ilustrativo. Os valores não são de nenhum cliente.</p></figure></div></section>
+
+<section id="laboratorios" class="area lab"><div class="w bloco duas">
+<div><span class="tag">Para laboratórios</span><h2>Custo por exame, do reagente ao preço</h2>
+<dl class="gains"><div><dt>Custo real de cada exame</dt><dd>Calculado a partir do consumo do mês, e não apenas do que a bula do kit promete.</dd></div><div><dt>Perdas visíveis</dt><dd>Previsto contra realizado, por reagente: repetições, vencimentos e desperdício aparecem.</dd></div><div><dt>Equipamentos e setores</dt><dd>Calibradores, controles e insumos compartilhados distribuídos entre os exames que os usam.</dd></div><div><dt>Propostas com segurança</dt><dd>Antes de fechar com um cliente ou apoio, simule preço, margem e resultado.</dd></div></dl>
+</div><figure class="ledger"><figcaption><strong>Um exame de rotina</strong><span>composição do custo</span></figcaption><ul><li><span>Reagente previsto</span><b>R$ 1,80</b><em style="width:92%"></em></li><li><span>Calibradores e controles</span><b>R$ 0,40</b><em style="width:21%"></em></li><li><span>Perdas e repetições</span><b>R$ 0,35</b><em style="width:18%"></em></li><li><span>Estrutura rateada</span><b>R$ 1,95</b><em style="width:100%"></em></li></ul><div class="tot"><span>Custo do exame</span><b>R$ 4,50</b></div><div class="price"><span>Preço recebido</span><b>R$ 6,20</b><span>Sobra antes de impostos</span><b>R$ 1,70</b></div><p class="note">Exemplo ilustrativo. Os valores não são de nenhum cliente.</p></figure></div></section>
+
+<section id="como" class="w bloco">
+<h2>Começa com as planilhas que você já tem</h2>
+<ol><li><h3>Você envia os dados</h3><p>Contas, centros de custo, produção e consumo, exportados do seu sistema atual em planilha.</p></li>
+<li><h3>Organizamos e apuramos</h3><p>Montamos a estrutura de custos e os critérios de rateio junto com a sua equipe.</p></li>
+<li><h3>Você decide</h3><p>Todo mês, indicadores e relatórios em tela, Excel ou PDF, com apoio para interpretar.</p></li></ol>
+</section>
+
+<section id="contato" class="fim"><div class="w">
+<h2>Vamos olhar os seus números?</h2>
+<p>Conte como o custo é apurado hoje no seu hospital ou laboratório. Quem responde é um especialista em custos hospitalares.</p>
+<a class="btn claro zap" id="zapbtn" href="mailto:contato@ragiosolucoes.com.br">Falar com a Ragio</a>
+<span class="mail">contato@ragiosolucoes.com.br</span>
+</div></section>
+</main>
+<footer><div class="w"><span>Ragio Soluções · Maringá, Paraná</span><span>Custos para a área da saúde</span></div></footer>
+<script>
+// PREENCHA com DDI + DDD + número, só dígitos. Ex.: "5544900000000"
+const WHATSAPP = "";
+if (WHATSAPP) {
+  const url = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("Olá! Vi o site da Ragio e gostaria de conversar.");
+  document.querySelectorAll("header .zap, .hero .zap, #zapbtn").forEach(a => { a.href = url; a.target = "_blank"; a.rel = "noopener"; });
+}
+</script>
+</body>
+</html>
